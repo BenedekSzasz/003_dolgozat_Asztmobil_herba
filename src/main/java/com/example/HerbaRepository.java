@@ -8,7 +8,7 @@ import hu.szit.resclient.ResConvert;
 
 public class HerbaRepository implements Repository<Herba> {
 
-    String url = "http://localhost:8000/api/herba";
+    String url = "http://localhost:8000/api/herbs";
 
     @Override
     public List<Herba> findAll() {

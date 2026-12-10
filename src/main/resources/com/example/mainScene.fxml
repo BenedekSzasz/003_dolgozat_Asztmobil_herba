@@ -65,7 +65,7 @@
       <TableView fx:id="herbaTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <columns>
           <TableColumn fx:id="idCol" prefWidth="252.0" text="ID" />
-          <TableColumn fx:id="nameCol" prefWidth="241.0" text="Név" />
+          <TableColumn fx:id="nameCol" prefWidth="247.0" text="Név" />
         </columns>
       </TableView>
    </center>

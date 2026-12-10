@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 /**
  * JavaFX App
@@ -14,17 +15,19 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
-    public static Stage currentStage;
+    public static Stage currenStage;
+    public static Window currentStage;
 
     @Override
     public void start(Stage stage) throws IOException {
-        currentStage = stage;
+        currenStage = stage;
         scene = new Scene(loadFXML("mainScene"), 640, 480);
         stage.setScene(scene);
         stage.show();
     }
 
-    public static void setRoot(String fxml) throws IOException {
+    @SuppressWarnings("unused")
+    static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
@@ -34,6 +37,7 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
+        new HerbaRepository().findAll();
         launch();
     }
 

@@ -2,10 +2,13 @@ package com.example;
 
 import java.util.List;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class HerbaController {
 
@@ -21,13 +24,43 @@ public class HerbaController {
     List<Herba> herbaList;
 
     @FXML
-    void onClickAboutButton(ActionEvent event) {
+    @SuppressWarnings("unused")
+    private void initialize() {
+        System.out.println("initializing.....");
+        initCols();
+        initTable();
+    }
 
+    private void initCols() {
+        idCol.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+    }
+
+    private void initTable() {
+        HerbaRepository herbaRep = new HerbaRepository();
+        herbaList = herbaRep.findAll();
+        herbaTable.getItems().addAll(herbaList);
     }
 
     @FXML
-    void onClickExitButton(ActionEvent event) {
+    @SuppressWarnings("unused")
+    void onClickAboutButton(ActionEvent event) {
+        showAbout();
+    }
 
+    private void showAbout() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Névjegy");
+        alert.setHeaderText("herba");
+        alert.setContentText("Készítette: Szász Benedek\n2026-12-10\nVerzió: 0.0.1\nSZOFT II-N");
+        alert.initOwner(App.currentStage);
+        alert.showAndWait();
+    }
+
+    @FXML
+    @SuppressWarnings("unused")
+    void onClickExitButton(ActionEvent event) {
+        Platform.exit();
     }
 
 }
